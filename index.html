@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jun WANG-MORIN | Digital Transformation Consultant</title>
+    <style>
+        /* =========================================================
+           1. CSS RESET & ROOT VARIABLES (Anthropic-inspired palette)
+           ========================================================= */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            /* Anthropic-inspired warm cream/coral palette */
+            --bg-primary: #F5F1EB;        /* Warm cream page background */
+            --bg-card: #FAF7F0;           /* Lighter card surface */
+            --bg-soft: #EFE9DF;           /* Soft beige hover/active */
+            --bg-dark: #1A1A19;           /* Deep dark for contrast blocks */
+            --text-primary: #1A1A19;      /* Almost-black headings */
+            --text-secondary: #3D3D39;    /* Body text */
+            --text-muted: #6B6B66;        /* Meta info */
+            --text-subtle: #8E8E88;       /* Lightest gray */
+            --border: #E0D9CB;            /* Warm beige border */
+            --border-strong: #C9BFAD;     /* Stronger border */
+            --accent: #C96342;            /* Anthropic coral */
+            --accent-soft: #E89878;       /* Lighter coral */
+            --accent-deep: #A14F33;       /* Deeper coral for hover */
+            --accent-cream: #F0E4D6;      /* Coral-tinted cream */
+
+            /* Serif & sans typography (Anthropic uses custom Tiempos / Styrene) */
+            --font-serif: "Iowan Old Style", "Apple Garamond", Baskerville, Georgia,
+                          "Times New Roman", "Droid Serif", Times, "Source Serif Pro", serif;
+            --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                         "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --radius-lg: 14px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            line-height: 1.65;
+            font-size: 16px;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* =========================================================
+           2. NAVIGATION BAR
+           ========================================================= */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(245, 241, 235, 0.85);
+            backdrop-filter: saturate(180%) blur(14px);
+            -webkit-backdrop-filter: saturate(180%) blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 18px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .nav-logo {
+            font-family: var(--font-serif);
+            font-size: 19px;
+            font-weight: 600;
+            color: var(--text-primary);
+            letter-spacing: -0.2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .nav-logo-mark {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: inline-flex; align-items: center; justify-content: center;
+            color: #fff; font-family: var(--font-serif); font-weight: 700;
+            font-size: 13px; letter-spacing: 0;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 4px;
+        }
+
+        .nav-link {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 8px 16px;
+            font-size: 14.5px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+            font-family: inherit;
+            position: relative;
+        }
+        .nav-link:hover {
+            color: var(--text-primary);
+            background: var(--bg-soft);
+        }
+        .nav-link.active {
+            color: var(--text-primary);
+            background: var(--bg-soft);
+        }
+        .nav-link.active::after {
+            content: "";
+            position: absolute;
+            bottom: 4px; left: 50%;
+            transform: translateX(-50%);
+            width: 16px; height: 2px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Language switch (segmented control) */
+        .lang-switch {
+            display: inline-flex;
+            background: var(--bg-soft);
+            border-radius: 999px;
+            padding: 3px;
+            border: 1px solid var(--border);
+        }
+        .lang-btn {
+            padding: 5px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            border-radius: 999px;
+            color: var(--text-muted);
+            font-family: inherit;
+            transition: var(--transition);
+            letter-spacing: 0.5px;
+        }
+        .lang-btn.active {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(201, 99, 66, 0.3);
+        }
+
+        /* Mobile burger */
+        .nav-toggle {
+            display: none;
+            background: var(--bg-soft);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        /* =========================================================
+           3. MAIN LAYOUT
+           ========================================================= */
+        main {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 56px 32px 100px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        .section.active { display: block; }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        /* =========================================================
+           4. HERO / HOME SECTION (editorial / magazine style)
+           ========================================================= */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 64px;
+            align-items: center;
+            padding: 24px 0 48px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero-content .eyebrow {
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .hero-content .eyebrow::before {
+            content: "";
+            display: inline-block;
+            width: 28px; height: 1px;
+            background: var(--accent);
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(38px, 5vw, 56px);
+            color: var(--text-primary);
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -1px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content .role {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 19px;
+            color: var(--text-secondary);
+            margin-bottom: 22px;
+            font-weight: 400;
+        }
+        .hero-content .role em {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero-content .tagline {
+            font-size: 17px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            max-width: 540px;
+            line-height: 1.6;
+        }
+
+        .contact-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            list-style: none;
+        }
+        .contact-list li {
+            display: flex; align-items: center; gap: 8px;
+            font-size: 13.5px;
+            color: var(--text-secondary);
+            background: var(--bg-card);
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .contact-list li:hover {
+            border-color: var(--accent);
+            color: var(--accent-deep);
+            transform: translateY(-1px);
+        }
+        .contact-list .icon { font-size: 14px; }
+        .contact-list a { color: inherit; text-decoration: none; }
+
+        .lang-strip {
+            margin-top: 28px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .lang-pill {
+            padding: 5px 12px;
+            background: transparent;
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            font-size: 12.5px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            font-family: inherit;
+        }
+
+        /* --- Avatar (right side of hero) --- */
+        .avatar-wrap {
+            position: relative;
+            width: 100%;
+            max-width: 380px;
+            aspect-ratio: 4 / 5;
+            margin-left: auto;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, #E89878 0%, #C96342 60%, #A14F33 100%);
+            overflow: hidden;
+            box-shadow: 0 30px 60px -15px rgba(26, 26, 25, 0.18),
+                        0 8px 24px -8px rgba(201, 99, 66, 0.25);
+        }
+        .avatar-wrap::before {
+            /* Decorative coral ring behind */
+            content: "";
+            position: absolute;
+            top: 12px; left: 12px; right: 12px; bottom: 12px;
+            border: 1px solid rgba(255,255,255,0.25);
+            border-radius: var(--radius-lg);
+            pointer-events: none;
+            z-index: 2;
+        }
+        .avatar-initials {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 96px;
+            font-weight: 500;
+            color: #fff;
+            letter-spacing: 4px;
+            user-select: none;
+        }
+        .avatar-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        .avatar-wrap.has-photo .avatar-img { opacity: 1; }
+        .avatar-wrap.has-photo .avatar-initials { display: none; }
+
+        /* Decorative corner badge */
+        .avatar-badge {
+            position: absolute;
+            bottom: 18px; left: 18px;
+            background: rgba(255,255,255,0.92);
+            color: var(--text-primary);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            z-index: 3;
+            backdrop-filter: blur(8px);
+        }
+
+        /* About card under hero */
+        .about-card {
+            margin-top: 56px;
+            padding: 44px 48px;
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+        }
+        .about-card h2 {
+            font-family: var(--font-serif);
+            font-size: 28px;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            font-weight: 500;
+            letter-spacing: -0.4px;
+        }
+        .about-card p {
+            color: var(--text-secondary);
+            font-size: 16px;
+            line-height: 1.75;
+        }
+        .about-card .first-letter::first-letter {
+            font-family: var(--font-serif);
+            float: left;
+            font-size: 56px;
+            line-height: 0.9;
+            padding: 6px 12px 0 0;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Stats row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            margin-top: 40px;
+            background: var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+        .stat-card {
+            background: var(--bg-card);
+            padding: 28px 20px;
+            text-align: center;
+            transition: var(--transition);
+        }
+        .stat-card:hover {
+            background: var(--accent-cream);
+        }
+        .stat-value {
+            font-family: var(--font-serif);
+            font-size: 40px;
+            font-weight: 500;
+            color: var(--accent);
+            margin-bottom: 4px;
+            line-height: 1;
+            letter-spacing: -1px;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        /* =========================================================
+           5. SHARED SECTION HEADERS
+           ========================================================= */
+        .section-header {
+            margin-bottom: 48px;
+            max-width: 760px;
+        }
+        .section-header .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: var(--accent);
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .section-header .eyebrow::before {
+            content: ""; width: 28px; height: 1px;
+            background: var(--accent);
+        }
+        .section-header h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(32px, 4vw, 44px);
+            color: var(--text-primary);
+            font-weight: 500;
+            letter-spacing: -0.8px;
+            line-height: 1.1;
+            margin-bottom: 12px;
+        }
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 16.5px;
+            line-height: 1.6;
+        }
+
+        /* =========================================================
+           6. EXPERIENCE TIMELINE — with company logos
+           ========================================================= */
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 88px 1fr;
+            gap: 28px;
+            padding: 32px 36px 32px 28px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        .timeline-item:hover {
+            border-color: var(--accent-soft);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px -16px rgba(26, 26, 25, 0.12);
+        }
+
+        /* Company logo container */
+        .company-logo {
+            width: 72px; height: 72px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: #fff;
+            border: 1px solid var(--border);
+            margin-top: 4px;
+        }
+        .company-logo svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        /* When a real logo image is loaded, hide the fallback SVG */
+        .company-logo.has-image svg { display: none; }
+        .company-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            padding: 4px;
+        }
+
+        .job-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+        .job-title {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: -0.3px;
+            line-height: 1.25;
+        }
+        .job-period {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--accent);
+            white-space: nowrap;
+            font-variant-numeric: tabular-nums;
+        }
+        .job-company {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+        .job-company strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+        .job-bullets {
+            list-style: none;
+            padding: 0;
+        }
+        .job-bullets li {
+            position: relative;
+            padding-left: 22px;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-size: 14.5px;
+            line-height: 1.65;
+        }
+        .job-bullets li::before {
+            content: "";
+            position: absolute;
+            left: 2px; top: 11px;
+            width: 10px; height: 1px;
+            background: var(--accent);
+        }
+
+        /* =========================================================
+           7. EDUCATION
+           ========================================================= */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+        }
+        .edu-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px 36px 32px;
+            transition: var(--transition);
+            position: relative;
+        }
+        .edu-card:hover {
+            border-color: var(--accent-soft);
+            background: #fff;
+            transform: translateY(-3px);
+        }
+        .edu-icon {
+            font-family: var(--font-serif);
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            background: var(--accent-cream);
+            color: var(--accent-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .edu-degree {
+            font-family: var(--font-serif);
+            font-size: 20px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+        }
+        .edu-school {
+            color: var(--text-secondary);
+            font-size: 14.5px;
+            margin-bottom: 6px;
+        }
+        .edu-period {
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* =========================================================
+           8. SKILLS
+           ========================================================= */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 24px;
+        }
+        .skill-group {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px 32px 28px;
+            transition: var(--transition);
+        }
+        .skill-group:hover {
+            border-color: var(--accent-soft);
+        }
+        .skill-group-head {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .skill-group-icon {
+            width: 38px; height: 38px;
+            border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center;
+            font-family: var(--font-serif);
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--accent-deep);
+            background: var(--accent-cream);
+        }
+        .skill-group-title {
+            font-family: var(--font-serif);
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--text-primary);
+            letter-spacing: -0.2px;
+        }
+
+        .skill-row { margin-bottom: 14px; }
+        .skill-row:last-child { margin-bottom: 0; }
+        .skill-row-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6px;
+            font-size: 13.5px;
+        }
+        .skill-name { color: var(--text-primary); font-weight: 500; }
+        .skill-level { color: var(--text-muted); font-size: 12px; }
+        .skill-bar {
+            height: 4px;
+            background: var(--bg-soft);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: var(--accent);
+            width: 0;
+            transition: width 1.2s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+        .skill-tag {
+            padding: 5px 12px;
+            background: var(--bg-soft);
+            color: var(--text-primary);
+            font-size: 12.5px;
+            font-weight: 500;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .skill-tag:hover {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        /* =========================================================
+           9. CERTIFICATIONS
+           ========================================================= */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .cert-card {
+            position: relative;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px 28px;
+            transition: var(--transition);
+        }
+        .cert-card:hover {
+            border-color: var(--accent);
+            background: #fff;
+            transform: translateY(-3px);
+        }
+        .cert-badge {
+            font-family: var(--font-serif);
+            width: 48px; height: 48px;
+            background: var(--bg-dark);
+            color: var(--accent-soft);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+        .cert-name {
+            font-family: var(--font-serif);
+            font-size: 17px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            letter-spacing: -0.2px;
+            line-height: 1.3;
+        }
+        .cert-issuer {
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+        /* =========================================================
+           10. FOOTER NOTE
+           ========================================================= */
+        footer {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 32px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* =========================================================
+           11. RESPONSIVE
+           ========================================================= */
+        @media (max-width: 920px) {
+            .nav-container { padding: 14px 20px; gap: 12px; }
+            .nav-toggle { display: block; }
+            .nav-links {
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                background: var(--bg-primary);
+                flex-direction: column;
+                padding: 16px;
+                gap: 4px;
+                border-top: 1px solid var(--border);
+                box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+                transform: translateY(-10px);
+                opacity: 0;
+                pointer-events: none;
+                transition: var(--transition);
+            }
+            .nav-links.open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+            .nav-link { width: 100%; text-align: left; }
+            .nav-link.active::after { display: none; }
+            .nav-link.active { color: var(--accent); }
+
+            main { padding: 32px 20px 60px; }
+
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 0 0 36px;
+            }
+            .avatar-wrap {
+                margin: 0 auto;
+                max-width: 280px;
+                aspect-ratio: 4/5;
+            }
+            .avatar-initials { font-size: 72px; }
+
+            .about-card { padding: 32px 24px; margin-top: 36px; }
+
+            .stats-row { grid-template-columns: repeat(2, 1fr); }
+
+            .timeline-item {
+                grid-template-columns: 56px 1fr;
+                padding: 22px 22px 22px 18px;
+                gap: 18px;
+            }
+            .company-logo { width: 56px; height: 56px; }
+
+            .job-head { flex-direction: column; align-items: flex-start; }
+            .job-period { align-self: flex-start; }
+
+            .section-header { margin-bottom: 32px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 { font-size: 32px; }
+            .stat-value { font-size: 30px; }
+            .stat-card { padding: 20px 12px; }
+            .nav-logo { font-size: 16px; }
+            .lang-switch { padding: 2px; }
+            .lang-btn { padding: 4px 10px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =========================================================
+         NAVIGATION
+         ========================================================= -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span class="nav-logo-mark">J</span>
+                Jun WANG-MORIN
+            </div>
+            <div class="nav-right">
+                <ul class="nav-links" id="navLinks">
+                    <li><button class="nav-link active" data-target="home"
+                            data-en="Home" data-fr="Accueil">Home</button></li>
+                    <li><button class="nav-link" data-target="experience"
+                            data-en="Experience" data-fr="Expérience">Experience</button></li>
+                    <li><button class="nav-link" data-target="education"
+                            data-en="Education" data-fr="Formation">Education</button></li>
+                    <li><button class="nav-link" data-target="skills"
+                            data-en="Skills" data-fr="Compétences">Skills</button></li>
+                    <li><button class="nav-link" data-target="certifications"
+                            data-en="Certifications" data-fr="Certifications">Certifications</button></li>
+                </ul>
+                <!-- Language switch -->
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button class="lang-btn active" data-lang="en">EN</button>
+                    <button class="lang-btn" data-lang="fr">FR</button>
+                </div>
+                <button class="nav-toggle" id="navToggle" aria-label="Menu">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- =====================================================
+             HOME / PROFILE
+             ===================================================== -->
+        <section class="section active" id="home">
+            <div class="hero">
+                <div class="hero-content">
+                    <span class="eyebrow"
+                          data-en="Available for new opportunities"
+                          data-fr="Disponible pour de nouvelles opportunités">Available for new opportunities</span>
+                    <h1 data-en="Jun WANG-MORIN" data-fr="Jun WANG-MORIN">Jun WANG-MORIN</h1>
+                    <div class="role"
+                         data-en-html="Business Analyst &mdash; <em>Digital Banking &amp; Customer Journey</em>"
+                         data-fr-html="Business Analyst &mdash; <em>Digital Banking &amp; Parcours Client</em>">
+                        Business Analyst &mdash; <em>Digital Banking &amp; Customer Journey</em>
+                    </div>
+                    <p class="tagline"
+                       data-en="Bridging business, design and technology to craft seamless digital experiences — 7+ years driving digital transformation in regulated banking environments."
+                       data-fr="À l'intersection du business, du design et de la technologie pour créer des expériences digitales fluides — 7+ ans à piloter la transformation digitale dans des environnements bancaires régulés.">
+                        Bridging business, design and technology to craft seamless digital experiences — 7+ years driving digital transformation in regulated banking environments.
+                    </p>
+                    <ul class="contact-list">
+                        <li><span class="icon">📍</span><span data-en="Luxembourg City, Luxembourg" data-fr="Luxembourg-Ville, Luxembourg">Luxembourg City, Luxembourg</span></li>
+                        <li><span class="icon">📞</span><a href="tel:+352661413345">+352 661 41 33 45</a></li>
+                        <li><span class="icon">✉️</span><a href="mailto:junwangmorin@gmail.com">junwangmorin@gmail.com</a></li>
+                        <li><span class="icon">🔗</span><a href="https://www.linkedin.com/in/jun-wang-morin-b74a4345/" target="_blank" rel="noopener">LinkedIn</a></li>
+                    </ul>
+                    <div class="lang-strip">
+                        <span class="lang-pill" data-en="🇫🇷 French · Native" data-fr="🇫🇷 Français · Natif">🇫🇷 French · Native</span>
+                        <span class="lang-pill" data-en="🇨🇳 Chinese · Native" data-fr="🇨🇳 Chinois · Natif">🇨🇳 Chinese · Native</span>
+                        <span class="lang-pill" data-en="🇬🇧 English · Fluent (C1)" data-fr="🇬🇧 Anglais · Courant (C1)">🇬🇧 English · Fluent (C1)</span>
+                    </div>
+                </div>
+
+                <!-- Portrait avatar with elegant fallback -->
+                <div class="avatar-wrap" id="avatarWrap">
+                    <span class="avatar-initials">JW</span>
+                    <img class="avatar-img" id="avatarImg" alt="Jun WANG-MORIN portrait">
+                    <span class="avatar-badge"
+                          data-en="Luxembourg" data-fr="Luxembourg">Luxembourg</span>
+                </div>
+            </div>
+
+            <!-- About / Summary -->
+            <div class="about-card">
+                <h2 data-en="About" data-fr="À propos">About</h2>
+                <p class="first-letter"
+                   data-en="Experienced Business Analyst and Product Manager with over 7 years of expertise in digital transformation, digital banking services, and customer journey optimization. Proven track record in translating complex business needs into clear requirements and user stories within regulated environments. Adept at identifying UX and process frictions to deliver tangible improvements in end-to-end digital customer journeys. Strong background in collaborating with cross-functional teams (business owners, designers, developers, QA, architects) to ensure functional intent is preserved throughout delivery. Fluent in English and French, capable of operating with autonomy and credibility in international, multi-stakeholder initiatives. Certified PSPO, SAFe 6 Agilist, and UX-PM Levels 1–3."
+                   data-fr="Business Analyst et Product Manager expérimentée, forte de plus de 7 ans d'expertise en transformation digitale, services bancaires digitaux et optimisation du parcours client. Capacité reconnue à traduire des besoins métiers complexes en exigences claires et user stories au sein d'environnements régulés. Habile à identifier les frictions UX et les inefficacités de processus afin d'apporter des améliorations concrètes aux parcours clients digitaux de bout en bout. Solide expérience de collaboration avec des équipes pluridisciplinaires (business owners, designers, développeurs, QA, architectes) pour garantir la préservation de l'intention fonctionnelle tout au long de la livraison. Bilingue français/anglais, capable d'opérer avec autonomie et crédibilité dans des initiatives internationales multi-parties prenantes. Certifiée PSPO, SAFe 6 Agilist et UX-PM Niveaux 1–3.">
+                    Experienced Business Analyst and Product Manager with over 7 years of expertise in digital transformation, digital banking services, and customer journey optimization. Proven track record in translating complex business needs into clear requirements and user stories within regulated environments. Adept at identifying UX and process frictions to deliver tangible improvements in end-to-end digital customer journeys. Strong background in collaborating with cross-functional teams (business owners, designers, developers, QA, architects) to ensure functional intent is preserved throughout delivery. Fluent in English and French, capable of operating with autonomy and credibility in international, multi-stakeholder initiatives. Certified PSPO, SAFe 6 Agilist, and UX-PM Levels 1–3.
+                </p>
+            </div>
+
+            <!-- Stats -->
+            <div class="stats-row">
+                <div class="stat-card">
+                    <div class="stat-value">7+</div>
+                    <div class="stat-label" data-en="Years Experience" data-fr="Années d'expérience">Years Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">4</div>
+                    <div class="stat-label" data-en="Major Clients" data-fr="Grands Clients">Major Clients</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label" data-en="Certifications" data-fr="Certifications">Certifications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">3</div>
+                    <div class="stat-label" data-en="Languages" data-fr="Langues">Languages</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             EXPERIENCE
+             ===================================================== -->
+        <section class="section" id="experience">
+            <div class="section-header">
+                <span class="eyebrow" data-en="Career Path" data-fr="Parcours">Career Path</span>
+                <h2 data-en="Professional Experience" data-fr="Expérience Professionnelle">Professional Experience</h2>
+                <p data-en="From operations to digital transformation — a journey across banking, retail and consulting."
+                   data-fr="Des opérations à la transformation digitale — un parcours à travers la banque, le retail et le conseil.">
+                   From operations to digital transformation — a journey across banking, retail and consulting.</p>
+            </div>
+
+            <!-- Job 1: BGL BNP Paribas -->
+            <article class="timeline-item">
+                <div class="company-logo" data-logo="bnp">
+                    <!-- Fallback SVG (replaced by bnp.png/.jpg if present in folder) -->
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bnpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#5BAA6E"/>
+                                <stop offset="100%" stop-color="#1F6E3A"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="100" height="100" rx="6" fill="url(#bnpGrad)"/>
+                        <g fill="#fff">
+                            <path d="M50 22 L52 30 L60 30 L54 35 L56 43 L50 38 L44 43 L46 35 L40 30 L48 30 Z"/>
+                            <path d="M70 42 L72 49 L79 49 L73 53 L75 60 L70 56 L65 60 L67 53 L61 49 L68 49 Z" opacity="0.95"/>
+                            <path d="M50 62 L52 69 L59 69 L53 73 L55 80 L50 76 L45 80 L47 73 L41 69 L48 69 Z" opacity="0.9"/>
+                            <path d="M30 42 L32 49 L39 49 L33 53 L35 60 L30 56 L25 60 L27 53 L21 49 L28 49 Z" opacity="0.95"/>
+                        </g>
+                    </svg>
+                </div>
+                <div class="job-body">
+                    <div class="job-head">
+                        <span class="job-title"
+                              data-en="Product Designer / Business Analyst — Banking Service Onboarding"
+                              data-fr="Product Designer / Business Analyst — Onboarding Services Bancaires">Product Designer / Business Analyst — Banking Service Onboarding</span>
+                        <span class="job-period">Jan 2025 – Sep 2025</span>
+                    </div>
+                    <div class="job-company">
+                        <strong>BGL BNP Paribas</strong>
+                        <span data-en=" (Devoteam consultant) · Luxembourg" data-fr=" (consultante Devoteam) · Luxembourg"> (Devoteam consultant) · Luxembourg</span>
+                    </div>
+                    <ul class="job-bullets">
+                        <li data-en="Led the design and optimization of SMB banking user journeys (subscription journey of professional credit/debit cards and credit renewal) for the business banking platform."
+                            data-fr="Pilotage de la conception et de l'optimisation des parcours utilisateurs SMB (souscription de cartes professionnelles crédit/débit, renouvellement de crédit) pour la plateforme business banking.">
+                            Led the design and optimization of SMB banking user journeys (subscription journey of professional credit/debit cards and credit renewal) for the business banking platform.</li>
+                        <li data-en="Facilitated Design Thinking workshops with business stakeholders to identify needs, align on scope, and shape solutions from concrete requirements."
+                            data-fr="Animation d'ateliers Design Thinking avec les parties prenantes métiers pour identifier les besoins, aligner le périmètre et façonner les solutions à partir d'exigences concrètes.">
+                            Facilitated Design Thinking workshops with business stakeholders to identify needs, align on scope, and shape solutions from concrete requirements.</li>
+                        <li data-en="Developed end-to-end service blueprints (front-stage/back-stage processes), identifying key friction points for bank advisors and customers."
+                            data-fr="Élaboration de service blueprints end-to-end (processus front-stage/back-stage), identifiant les points de friction clés pour les conseillers bancaires et les clients.">
+                            Developed end-to-end service blueprints (front-stage/back-stage processes), identifying key friction points for bank advisors and customers.</li>
+                        <li data-en="Conducted stakeholder interviews and qualitative research, translating complex business needs into clear requirements and positioning as a bridge between business and IT."
+                            data-fr="Conduite d'entretiens de parties prenantes et de recherche qualitative, en traduisant les besoins métiers complexes en exigences claires et en faisant le pont entre business et IT.">
+                            Conducted stakeholder interviews and qualitative research, translating complex business needs into clear requirements and positioning as a bridge between business and IT.</li>
+                        <li data-en="Worked within a regulated banking environment, ensuring compliance and integration of accessibility standards."
+                            data-fr="Travail au sein d'un environnement bancaire régulé, en garantissant la conformité et l'intégration des standards d'accessibilité.">
+                            Worked within a regulated banking environment, ensuring compliance and integration of accessibility standards.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Job 2: Devoteam -->
+            <article class="timeline-item">
+                <div class="company-logo" data-logo="devoteam">
+                    <!-- Fallback SVG (replaced by devoteam.png/.jpg if present in folder) -->
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="50" cy="50" r="50" fill="#F04E5C"/>
+                        <text x="50" y="68" text-anchor="middle" fill="#fff"
+                              font-family="Arial, sans-serif" font-weight="900"
+                              font-size="48" font-style="italic" letter-spacing="-2">dt</text>
+                    </svg>
+                </div>
+                <div class="job-body">
+                    <div class="job-head">
+                        <span class="job-title"
+                              data-en="Senior Digital Transformation Consultant · Lead Project Manager"
+                              data-fr="Consultante Senior en Transformation Digitale · Lead Project Manager">Senior Digital Transformation Consultant · Lead Project Manager</span>
+                        <span class="job-period" data-en="Sep 2019 – Present" data-fr="Sep 2019 – Présent">Sep 2019 – Present</span>
+                    </div>
+                    <div class="job-company">
+                        <strong>DEVOTEAM</strong>
+                        <span> · Paris &amp; Luxembourg</span>
+                    </div>
+                    <ul class="job-bullets">
+                        <li data-en="Managed digital transformation projects from strategy to execution for global clients including BNP Paribas, AXA France, and Visa."
+                            data-fr="Gestion de projets de transformation digitale, de la stratégie à l'exécution, pour des clients internationaux dont BNP Paribas, AXA France et Visa.">
+                            Managed digital transformation projects from strategy to execution for global clients including BNP Paribas, AXA France, and Visa.</li>
+                        <li data-en="Actively contributed to the design of digital features, translating business requirements into clear user stories and managing product backlogs."
+                            data-fr="Contribution active à la conception des fonctionnalités digitales, en traduisant les exigences métiers en user stories claires et en gérant les backlogs produit.">
+                            Actively contributed to the design of digital features, translating business requirements into clear user stories and managing product backlogs.</li>
+                        <li data-en="Facilitated Agile ceremonies (Sprint Planning, Refinement, Review) under Agile/SAFe frameworks, ensuring continuous visibility on priorities and delivery decisions."
+                            data-fr="Animation de cérémonies Agile (Sprint Planning, Refinement, Review) dans des cadres Agile/SAFe, en assurant une visibilité continue sur les priorités et les décisions de livraison.">
+                            Facilitated Agile ceremonies (Sprint Planning, Refinement, Review) under Agile/SAFe frameworks, ensuring continuous visibility on priorities and delivery decisions.</li>
+                        <li data-en="Conducted business and IT impact analyses, mapping customer journeys and service blueprints to identify friction across digital touchpoints."
+                            data-fr="Réalisation d'analyses d'impact business et IT, cartographie des parcours clients et service blueprints pour identifier les frictions à travers les points de contact digitaux.">
+                            Conducted business and IT impact analyses, mapping customer journeys and service blueprints to identify friction across digital touchpoints.</li>
+                        <li data-en="Managed cross-functional dependencies and coordinated solution deployments across business, marketing, legal, and engineering teams."
+                            data-fr="Gestion des dépendances transverses et coordination des déploiements de solutions à travers les équipes business, marketing, juridique et ingénierie.">
+                            Managed cross-functional dependencies and coordinated solution deployments across business, marketing, legal, and engineering teams.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Job 3: Sephora -->
+            <article class="timeline-item">
+                <div class="company-logo" data-logo="sephora">
+                    <!-- Fallback SVG (replaced by sephora.png/.jpg if present in folder) -->
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100" height="100" rx="6" fill="#000"/>
+                        <path d="M50 18 C 56 32, 60 40, 56 52 C 52 62, 46 70, 52 82"
+                              stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                        <text x="50" y="92" text-anchor="middle" fill="#fff"
+                              font-family="Arial, sans-serif" font-size="9"
+                              font-weight="300" letter-spacing="2">SEPHORA</text>
+                    </svg>
+                </div>
+                <div class="job-body">
+                    <div class="job-head">
+                        <span class="job-title"
+                              data-en="Product Manager — E-commerce Mobile Application"
+                              data-fr="Product Manager — Application Mobile E-commerce">Product Manager — E-commerce Mobile Application</span>
+                        <span class="job-period">Jun 2018 – Aug 2019</span>
+                    </div>
+                    <div class="job-company">
+                        <strong>SEPHORA</strong>
+                        <span data-en=" (Devoteam consultant) · Paris" data-fr=" (consultante Devoteam) · Paris"> (Devoteam consultant) · Paris</span>
+                    </div>
+                    <ul class="job-bullets">
+                        <li data-en="Led the international rollout of the e-commerce mobile app, adapting core products to local market specifications under a Scrum delivery cadence."
+                            data-fr="Pilotage du déploiement international de l'application mobile e-commerce, en adaptant les produits cœur aux spécificités des marchés locaux selon un rythme de delivery Scrum.">
+                            Led the international rollout of the e-commerce mobile app, adapting core products to local market specifications under a Scrum delivery cadence.</li>
+                        <li data-en="Owned the product backlog, translating regional business feedback into structured requirements and user stories."
+                            data-fr="Gestion du backlog produit, en traduisant les retours métiers régionaux en exigences structurées et user stories.">
+                            Owned the product backlog, translating regional business feedback into structured requirements and user stories.</li>
+                        <li data-en="Defined and tracked KPIs across the full funnel, conducting analyses to influence decision-making with structured insights."
+                            data-fr="Définition et suivi des KPIs sur l'ensemble du tunnel, conduite d'analyses pour orienter la prise de décision avec des insights structurés.">
+                            Defined and tracked KPIs across the full funnel, conducting analyses to influence decision-making with structured insights.</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Job 4: Printemps -->
+            <article class="timeline-item">
+                <div class="company-logo" data-logo="printemps">
+                    <!-- Fallback SVG (replaced by printemps.png/.jpg if present in folder) -->
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="100" height="100" rx="6" fill="#fff" stroke="#E5DFD3" stroke-width="1"/>
+                        <path d="M 35 20 L 35 82 M 35 20 L 56 20 C 72 20, 78 30, 78 42 C 78 54, 72 64, 56 64 L 35 64"
+                              stroke="#00C97A" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="job-body">
+                    <div class="job-head">
+                        <span class="job-title"
+                              data-en="Operations Manager"
+                              data-fr="Responsable des Opérations">Operations Manager</span>
+                        <span class="job-period">Mar 2014 – May 2018</span>
+                    </div>
+                    <div class="job-company">
+                        <strong>PRINTEMPS</strong>
+                        <span> · Paris</span>
+                    </div>
+                    <ul class="job-bullets">
+                        <li data-en="Managed full project lifecycles for operations and marketing initiatives, including the deployment of innovative payment solutions."
+                            data-fr="Gestion du cycle de vie complet de projets d'opérations et marketing, incluant le déploiement de solutions de paiement innovantes.">
+                            Managed full project lifecycles for operations and marketing initiatives, including the deployment of innovative payment solutions.</li>
+                    </ul>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- =====================================================
+             EDUCATION
+             ===================================================== -->
+        <section class="section" id="education">
+            <div class="section-header">
+                <span class="eyebrow" data-en="Academic Background" data-fr="Parcours Académique">Academic Background</span>
+                <h2 data-en="Education" data-fr="Formation">Education</h2>
+                <p data-en="Foundations in business communication and applied languages from Sorbonne Nouvelle, Paris."
+                   data-fr="Fondations en communication d'entreprise et langues appliquées à la Sorbonne Nouvelle, Paris.">
+                   Foundations in business communication and applied languages from Sorbonne Nouvelle, Paris.</p>
+            </div>
+
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <div class="edu-icon">M</div>
+                    <div class="edu-degree"
+                         data-en="Master of Business and Institutional Communication"
+                         data-fr="Master en Communication d'Entreprise et Institutionnelle">
+                         Master of Business and Institutional Communication</div>
+                    <div class="edu-school"
+                         data-en="University of Sorbonne Nouvelle · Paris"
+                         data-fr="Université Sorbonne Nouvelle · Paris">University of Sorbonne Nouvelle · Paris</div>
+                    <div class="edu-period">2012 – 2013</div>
+                </div>
+                <div class="edu-card">
+                    <div class="edu-icon">B</div>
+                    <div class="edu-degree"
+                         data-en="Bachelor of Applied Foreign Languages"
+                         data-fr="Licence en Langues Étrangères Appliquées">
+                         Bachelor of Applied Foreign Languages</div>
+                    <div class="edu-school"
+                         data-en="University of Sorbonne Nouvelle · Paris"
+                         data-fr="Université Sorbonne Nouvelle · Paris">University of Sorbonne Nouvelle · Paris</div>
+                    <div class="edu-period">2007 – 2010</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SKILLS
+             ===================================================== -->
+        <section class="section" id="skills">
+            <div class="section-header">
+                <span class="eyebrow" data-en="Expertise" data-fr="Expertise">Expertise</span>
+                <h2 data-en="Skills &amp; Competencies" data-fr="Compétences">Skills &amp; Competencies</h2>
+                <p data-en="A blend of strategic, methodological and tooling expertise built through 7+ years of consulting."
+                   data-fr="Un mélange d'expertise stratégique, méthodologique et outillée, construit à travers plus de 7 ans de conseil.">
+                   A blend of strategic, methodological and tooling expertise built through 7+ years of consulting.</p>
+            </div>
+
+            <div class="skills-grid">
+                <!-- Core competencies -->
+                <div class="skill-group">
+                    <div class="skill-group-head">
+                        <div class="skill-group-icon">C</div>
+                        <div class="skill-group-title"
+                             data-en="Core Competencies" data-fr="Compétences Clés">Core Competencies</div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-row-head">
+                            <span class="skill-name"
+                                  data-en="Digital Banking &amp; Customer Journeys"
+                                  data-fr="Digital Banking &amp; Parcours Client">Digital Banking &amp; Customer Journeys</span>
+                            <span class="skill-level" data-en="Expert" data-fr="Expert">Expert</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-level="95"></div></div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-row-head">
+                            <span class="skill-name"
+                                  data-en="Business Requirements &amp; User Stories"
+                                  data-fr="Exigences Métiers &amp; User Stories">Business Requirements &amp; User Stories</span>
+                            <span class="skill-level" data-en="Expert" data-fr="Expert">Expert</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-level="92"></div></div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-row-head">
+                            <span class="skill-name"
+                                  data-en="Agile &amp; Scrum Methodologies"
+                                  data-fr="Méthodologies Agile &amp; Scrum">Agile &amp; Scrum Methodologies</span>
+                            <span class="skill-level" data-en="Advanced" data-fr="Avancé">Advanced</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-level="90"></div></div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-row-head">
+                            <span class="skill-name"
+                                  data-en="Process Modeling (BPMN)"
+                                  data-fr="Modélisation de Processus (BPMN)">Process Modeling (BPMN)</span>
+                            <span class="skill-level" data-en="Advanced" data-fr="Avancé">Advanced</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-level="85"></div></div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-row-head">
+                            <span class="skill-name"
+                                  data-en="UX &amp; Process Optimization"
+                                  data-fr="UX &amp; Optimisation des Processus">UX &amp; Process Optimization</span>
+                            <span class="skill-level" data-en="Advanced" data-fr="Avancé">Advanced</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-level="88"></div></div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-row-head">
+                            <span class="skill-name"
+                                  data-en="User Acceptance Testing (UAT)"
+                                  data-fr="Recette Utilisateur (UAT)">User Acceptance Testing (UAT)</span>
+                            <span class="skill-level" data-en="Advanced" data-fr="Avancé">Advanced</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-level="82"></div></div>
+                    </div>
+                </div>
+
+                <!-- Soft skills -->
+                <div class="skill-group">
+                    <div class="skill-group-head">
+                        <div class="skill-group-icon">S</div>
+                        <div class="skill-group-title"
+                             data-en="Soft Skills" data-fr="Soft Skills">Soft Skills</div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-row-head">
+                            <span class="skill-name"
+                                  data-en="Cross-functional Collaboration"
+                                  data-fr="Collaboration Transverse">Cross-functional Collaboration</span>
+                            <span class="skill-level" data-en="Expert" data-fr="Expert">Expert</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-level="95"></div></div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-row-head">
+                            <span class="skill-name"
+                                  data-en="Change Management"
+                                  data-fr="Conduite du Changement">Change Management</span>
+                            <span class="skill-level" data-en="Advanced" data-fr="Avancé">Advanced</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-level="88"></div></div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-row-head">
+                            <span class="skill-name"
+                                  data-en="Stakeholder Communication"
+                                  data-fr="Communication avec les Parties Prenantes">Stakeholder Communication</span>
+                            <span class="skill-level" data-en="Expert" data-fr="Expert">Expert</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-level="92"></div></div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-row-head">
+                            <span class="skill-name"
+                                  data-en="Design Thinking Facilitation"
+                                  data-fr="Animation Design Thinking">Design Thinking Facilitation</span>
+                            <span class="skill-level" data-en="Advanced" data-fr="Avancé">Advanced</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-level="86"></div></div>
+                    </div>
+                    <div class="skill-row">
+                        <div class="skill-row-head">
+                            <span class="skill-name"
+                                  data-en="Autonomy &amp; Multi-stakeholder Leadership"
+                                  data-fr="Autonomie &amp; Leadership Multi-Stakeholder">Autonomy &amp; Multi-stakeholder Leadership</span>
+                            <span class="skill-level" data-en="Advanced" data-fr="Avancé">Advanced</span>
+                        </div>
+                        <div class="skill-bar"><div class="skill-bar-fill" data-level="90"></div></div>
+                    </div>
+                </div>
+
+                <!-- Tools -->
+                <div class="skill-group">
+                    <div class="skill-group-head">
+                        <div class="skill-group-icon">T</div>
+                        <div class="skill-group-title"
+                             data-en="Tools &amp; Frameworks" data-fr="Outils &amp; Frameworks">Tools &amp; Frameworks</div>
+                    </div>
+                    <div class="skill-tags" style="margin-bottom: 22px;">
+                        <span class="skill-tag">Agile / Scrum</span>
+                        <span class="skill-tag">SAFe 6</span>
+                        <span class="skill-tag">BPMN</span>
+                        <span class="skill-tag" data-en="Service Blueprint" data-fr="Service Blueprint">Service Blueprint</span>
+                        <span class="skill-tag" data-en="Customer Journey Mapping" data-fr="Cartographie Parcours Client">Customer Journey Mapping</span>
+                        <span class="skill-tag">Design Thinking</span>
+                        <span class="skill-tag">User Stories</span>
+                        <span class="skill-tag" data-en="Backlog Management" data-fr="Gestion de Backlog">Backlog Management</span>
+                        <span class="skill-tag">UAT</span>
+                        <span class="skill-tag" data-en="KPI Tracking" data-fr="Suivi de KPIs">KPI Tracking</span>
+                    </div>
+                    <div class="skill-group-head" style="margin-top: 8px; margin-bottom: 16px;">
+                        <div class="skill-group-icon">B</div>
+                        <div class="skill-group-title" style="font-size: 16px;"
+                             data-en="Banking Tech" data-fr="Tech Bancaire">Banking Tech</div>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="skill-tag" data-en="Cryptomathic (E-signature)" data-fr="Cryptomathic (Signature électronique)">Cryptomathic (E-signature)</span>
+                        <span class="skill-tag" data-en="LuxTrust (Authentication)" data-fr="LuxTrust (Authentification)">LuxTrust (Authentication)</span>
+                        <span class="skill-tag" data-en="Regulated Banking Compliance" data-fr="Conformité Bancaire">Regulated Banking Compliance</span>
+                        <span class="skill-tag" data-en="Accessibility Standards" data-fr="Standards d'Accessibilité">Accessibility Standards</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             CERTIFICATIONS
+             ===================================================== -->
+        <section class="section" id="certifications">
+            <div class="section-header">
+                <span class="eyebrow" data-en="Recognition" data-fr="Reconnaissance">Recognition</span>
+                <h2 data-en="Certifications &amp; Honors" data-fr="Certifications &amp; Distinctions">Certifications &amp; Honors</h2>
+                <p data-en="Industry-recognized credentials in Agile, Scrum, and UX project management."
+                   data-fr="Certifications reconnues dans les domaines Agile, Scrum et UX project management.">
+                   Industry-recognized credentials in Agile, Scrum, and UX project management.</p>
+            </div>
+
+            <div class="cert-grid">
+                <div class="cert-card">
+                    <div class="cert-badge">SA</div>
+                    <div class="cert-name">SAFe 6 Agilist</div>
+                    <div class="cert-issuer">Scaled Agile, Inc.</div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-badge">PO</div>
+                    <div class="cert-name"
+                         data-en="Professional Scrum Product Owner (PSPO)"
+                         data-fr="Professional Scrum Product Owner (PSPO)">
+                         Professional Scrum Product Owner (PSPO)</div>
+                    <div class="cert-issuer">Scrum.org</div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-badge">U1</div>
+                    <div class="cert-name">UX-PM Level 1</div>
+                    <div class="cert-issuer">UX Alliance</div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-badge">U2</div>
+                    <div class="cert-name">UX-PM Level 2</div>
+                    <div class="cert-issuer">UX Alliance</div>
+                </div>
+                <div class="cert-card">
+                    <div class="cert-badge">U3</div>
+                    <div class="cert-name">UX-PM Level 3</div>
+                    <div class="cert-issuer">UX Alliance</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <span data-en="© 2026 Jun WANG-MORIN · Crafted with care in Luxembourg"
+              data-fr="© 2026 Jun WANG-MORIN · Conçu avec soin au Luxembourg">
+              © 2026 Jun WANG-MORIN · Crafted with care in Luxembourg</span>
+    </footer>
+
+    <script>
+        /* =========================================================
+           SECTION SWITCHING (single-page)
+           ========================================================= */
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = document.querySelectorAll('.section');
+        const navMenu = document.getElementById('navLinks');
+        const navToggle = document.getElementById('navToggle');
+
+        navLinks.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.dataset.target;
+                navLinks.forEach(l => l.classList.remove('active'));
+                btn.classList.add('active');
+
+                sections.forEach(sec => sec.classList.remove('active'));
+                const targetSection = document.getElementById(target);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                    targetSection.style.animation = 'none';
+                    void targetSection.offsetWidth; // reflow
+                    targetSection.style.animation = '';
+                }
+
+                // Animate skill bars on entering Skills
+                if (target === 'skills') animateSkillBars();
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                navMenu.classList.remove('open');
+            });
+        });
+
+        navToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('open');
+        });
+
+        /* =========================================================
+           SKILL BAR ANIMATION
+           ========================================================= */
+        function animateSkillBars() {
+            const bars = document.querySelectorAll('.skill-bar-fill');
+            bars.forEach(bar => {
+                const level = bar.dataset.level || 0;
+                bar.style.width = '0';
+                requestAnimationFrame(() => {
+                    setTimeout(() => bar.style.width = level + '%', 100);
+                });
+            });
+        }
+
+        /* =========================================================
+           IMAGE PRIORITY DETECTION
+           Tries each candidate path in order; calls onFound(path)
+           on the first one that loads successfully. Used for both
+           the avatar and the company logos so the page picks up
+           whichever filename is present in the folder.
+           ========================================================= */
+        function tryCandidates(candidates, onFound) {
+            const tryNext = (i) => {
+                if (i >= candidates.length) return;
+                const path = candidates[i];
+                const test = new Image();
+                test.onload = () => onFound(path);
+                test.onerror = () => tryNext(i + 1);
+                // encodeURI preserves slashes but encodes spaces etc.
+                test.src = encodeURI(path);
+            };
+            tryNext(0);
+        }
+
+        /* AVATAR — tries the user's actual filename first, then generic names */
+        function loadAvatar() {
+            const avatarImg = document.getElementById('avatarImg');
+            const avatarWrap = document.getElementById('avatarWrap');
+            const candidates = [
+                'Jun CV photo.png',
+                'avatar.png', 'avatar.jpg', 'avatar.jpeg'
+            ];
+            tryCandidates(candidates, (path) => {
+                avatarImg.src = encodeURI(path);
+                avatarWrap.classList.add('has-photo');
+            });
+        }
+
+        /* COMPANY LOGOS — for each container, tries the actual filename
+           in the folder first, then generic fallbacks. Replaces the
+           inline SVG fallback with the real image when one is found. */
+        const LOGO_CANDIDATES = {
+            bnp:       ['BNP BGL logo.png', 'bnp.png', 'bnp.jpg', 'bnp.jpeg'],
+            devoteam:  ['DevoteamLogo.png', 'devoteam.png', 'devoteam.jpg', 'devoteam.jpeg'],
+            sephora:   ['Sephora-logo.png', 'sephora.png', 'sephora.jpg', 'sephora.jpeg'],
+            printemps: ['printemps logo.png', 'printemps.png', 'printemps.jpg', 'printemps.jpeg']
+        };
+
+        function loadCompanyLogos() {
+            document.querySelectorAll('.company-logo[data-logo]').forEach(container => {
+                const key = container.dataset.logo;
+                const candidates = LOGO_CANDIDATES[key];
+                if (!candidates) return;
+                tryCandidates(candidates, (path) => {
+                    const img = document.createElement('img');
+                    img.src = encodeURI(path);
+                    img.alt = key + ' logo';
+                    container.appendChild(img);
+                    container.classList.add('has-image');
+                });
+            });
+        }
+
+        /* =========================================================
+           LANGUAGE SWITCHER (EN / FR)
+           Each translatable element carries data-en + data-fr.
+           Elements that need raw HTML (italics, etc.) carry
+           data-en-html / data-fr-html instead.
+           ========================================================= */
+        const langButtons = document.querySelectorAll('.lang-btn');
+        let currentLang = 'en';
+
+        function switchLang(lang) {
+            if (lang === currentLang) return;
+            currentLang = lang;
+
+            langButtons.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === lang);
+            });
+
+            // Plain text translations
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const txt = el.dataset[lang];
+                if (txt !== undefined && !el.hasAttribute('data-en-html')) {
+                    el.textContent = txt;
+                }
+            });
+
+            // HTML-content translations (preserve nested markup)
+            document.querySelectorAll('[data-en-html]').forEach(el => {
+                const html = el.dataset[lang + 'Html'];
+                if (html !== undefined) el.innerHTML = html;
+            });
+
+            // Update <html lang> for accessibility
+            document.documentElement.lang = lang;
+        }
+
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', () => switchLang(btn.dataset.lang));
+        });
+
+        /* =========================================================
+           INIT
+           ========================================================= */
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAvatar();
+            loadCompanyLogos();
+        });
+    </script>
+
+</body>
+</html>
